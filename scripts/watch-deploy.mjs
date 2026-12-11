@@ -11,7 +11,7 @@ const NPM_BIN = IS_WIN ? 'npm.cmd' : 'npm';
 const VERCEL_BIN = IS_WIN ? 'vercel.cmd' : 'vercel';
 
 const useGitPushOnly = process.argv.includes('--git-only');
-const syncGitAfterDeploy = process.argv.includes('--sync-git');
+const skipGitSync = process.argv.includes('--no-git');
 
 let debounceTimer = null;
 let isRunning = false;
@@ -89,7 +89,8 @@ async function triggerBuildAndDeploy() {
       console.log(
         `\n[${timestamp()}] Cap nhat thanh cong: https://chu-minh-portfolio.vercel.app`
       );
-      if (syncGitAfterDeploy) {
+      if (!skipGitSync) {
+        console.log(`[${timestamp()}] Dang dong bo code len GitHub (chuminh2005/chuminh)...`);
         await runGitAutoPush(commitMsg);
       }
     } else {
@@ -114,7 +115,15 @@ function scheduleDeploy() {
 
 console.log('==============================================================');
 console.log('  CHU MINH PORTFOLIO — AUTO-DEPLOY WATCHER');
-console.log(`  Che do: ${useGitPushOnly ? 'Git Push -> Vercel CI/CD' : 'Build -> Vercel Production Deploy'}`);
+console.log(
+  `  Che do: ${
+    useGitPushOnly
+      ? 'Git Push -> Vercel Git Integration'
+      : skipGitSync
+      ? 'Build -> Vercel Production (khong push Git)'
+      : 'Build -> Vercel Production + Dong bo GitHub'
+  }`
+);
 console.log('  Trang web: https://chu-minh-portfolio.vercel.app');
 console.log('  Nhan Ctrl+S khi sua file trong src/, public/ hoac index.html');
 console.log('  Nhan Ctrl+C de dung theo doi.');
