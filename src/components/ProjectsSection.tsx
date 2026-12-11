@@ -24,11 +24,15 @@ type CategoryFilter = 'all' | 'edtech' | 'ai' | 'ecommerce';
 export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('all');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [featuredSlide, setFeaturedSlide] = useState(0);
+  const [slideByProject, setSlideByProject] = useState<Record<string, number>>({});
   const [lightboxImage, setLightboxImage] = useState<{
     src: string;
     caption: string;
   } | null>(null);
+
+  const getSlideIndex = (projectId: string) => slideByProject[projectId] ?? 0;
+  const setSlideIndex = (projectId: string, idx: number) =>
+    setSlideByProject((prev) => ({ ...prev, [projectId]: idx }));
 
   const filteredProjects =
     selectedCategory === 'all'
@@ -120,7 +124,8 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
           (() => {
             const project = filteredProjects[0];
             const slides = project.gallery.length > 0 ? project.gallery : [{ src: project.image, caption: project.title }];
-            const activeSlide = slides[featuredSlide % slides.length];
+            const currentIdx = getSlideIndex(project.id) % slides.length;
+            const activeSlide = slides[currentIdx];
             return (
               <article className="group bg-[#0e1017] border border-zinc-800/90 hover:border-zinc-700 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12">
                 {/* Left 7 Cols — Interactive Real Screenshot Browser Frame + Thumbnails */}
@@ -134,7 +139,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                       </div>
                       <span className="text-[11px] font-mono text-zinc-400 truncate max-w-[260px] sm:max-w-xs">
-                        ttl2075-stu / Toan1 · IEEE ICIET 2025
+                        {project.domain}
                       </span>
                       <button
                         type="button"
@@ -171,11 +176,11 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     </button>
                   </div>
 
-                  {/* Caption + 4-Thumbnail Switcher */}
+                  {/* Caption + Thumbnail Switcher */}
                   <div className="space-y-3">
                     <p className="text-xs font-mono text-zinc-400 leading-relaxed">
                       <span className="text-emerald-400 mr-1.5">
-                        [{String((featuredSlide % slides.length) + 1).padStart(2, '0')}/
+                        [{String(currentIdx + 1).padStart(2, '0')}/
                         {String(slides.length).padStart(2, '0')}]
                       </span>
                       {activeSlide.caption[lang]}
@@ -184,12 +189,12 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     {slides.length > 1 && (
                       <div className="grid grid-cols-4 gap-2.5">
                         {slides.map((slide, idx) => {
-                          const isSelected = idx === featuredSlide % slides.length;
+                          const isSelected = idx === currentIdx;
                           return (
                             <button
                               key={slide.src}
                               type="button"
-                              onClick={() => setFeaturedSlide(idx)}
+                              onClick={() => setSlideIndex(project.id, idx)}
                               aria-label={slide.caption[lang]}
                               className={`relative aspect-[16/10] rounded-lg overflow-hidden border transition-all cursor-pointer ${
                                 isSelected
@@ -290,7 +295,6 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="GitHub Repository"
-                        title="GitHub: ttl2075-stu/Toan1"
                         className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-emerald-500/40 transition-colors"
                       >
                         <Github className="w-4 h-4" />
@@ -302,120 +306,199 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
             );
           })()
         ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-          {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              className="group bg-[#0e1017] border border-zinc-800/90 hover:border-zinc-700 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl transition-all duration-300"
-            >
-              <div>
-                {/* Top Cover Media */}
-                <div className="relative h-56 overflow-hidden bg-zinc-950">
-                  <img
-                    src={project.image}
-                    alt={project.title[lang]}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e1017] via-[#0e1017]/80 to-transparent opacity-95" />
-                </div>
+        <div
+          className={`grid grid-cols-1 gap-8 ${
+            filteredProjects.length === 2
+              ? 'lg:grid-cols-2'
+              : 'md:grid-cols-2 xl:grid-cols-3'
+          }`}
+        >
+          {filteredProjects.map((project) => {
+            const slides =
+              project.gallery.length > 0
+                ? project.gallery
+                : [{ src: project.image, caption: project.title }];
+            const currentIdx = getSlideIndex(project.id) % slides.length;
+            const activeSlide = slides[currentIdx];
 
-                {/* Overlapping Content Body */}
-                <div className="relative z-10 -mt-16 px-6 sm:px-7 pb-6">
-                  <p className="text-xs font-mono text-zinc-400 mb-1.5 truncate">
-                    {project.domain}
-                  </p>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug mb-3 group-hover:text-emerald-300 transition-colors">
-                    {project.title[lang]}
-                  </h3>
-
-                  <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[10px] font-mono mb-4">
-                    {project.category[lang]}
-                  </span>
-
-                  <p className="text-sm text-zinc-300 leading-relaxed mb-6">
-                    {project.summary[lang]}
-                  </p>
-
-                  {/* 3-Column Metrics Strip */}
-                  <div className="grid grid-cols-3 gap-2 p-4 rounded-xl bg-zinc-900/80 border border-zinc-800/80 mb-6 text-center">
-                    {project.metrics.map((metric, i) => (
-                      <div key={i}>
-                        <div className="text-sm font-mono font-bold text-emerald-400 leading-tight whitespace-nowrap">
-                          {metric.value}
+            return (
+              <article
+                key={project.id}
+                className="group bg-[#0e1017] border border-zinc-800/90 hover:border-zinc-700 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xl transition-all duration-300"
+              >
+                <div>
+                  {/* Interactive Browser-Framed Screenshot Preview */}
+                  <div className="p-4 pb-0 bg-[#090b10] border-b border-zinc-800/70">
+                    <div className="rounded-t-xl overflow-hidden border border-b-0 border-zinc-800 bg-zinc-950">
+                      <div className="flex items-center justify-between px-3 py-2 bg-zinc-900/90 border-b border-zinc-800">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-zinc-700" />
+                          <span className="w-2 h-2 rounded-full bg-zinc-700" />
+                          <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
                         </div>
-                        <div className="text-[9px] sm:text-[10px] font-mono uppercase text-zinc-400 mt-1 whitespace-nowrap">
-                          {metric.label[lang]}
-                        </div>
+                        <span className="text-[10px] font-mono text-zinc-400 truncate max-w-[200px] sm:max-w-[260px]">
+                          {project.domain}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLightboxImage({
+                              src: activeSlide.src,
+                              caption: activeSlide.caption[lang],
+                            })
+                          }
+                          aria-label="Zoom screenshot"
+                          className="text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                        >
+                          <ZoomIn className="w-3.5 h-3.5" />
+                        </button>
                       </div>
-                    ))}
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxImage({
+                            src: activeSlide.src,
+                            caption: activeSlide.caption[lang],
+                          })
+                        }
+                        className="relative block w-full aspect-[16/10] overflow-hidden bg-white cursor-zoom-in"
+                      >
+                        <img
+                          src={activeSlide.src}
+                          alt={activeSlide.caption[lang]}
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      </button>
+                    </div>
+
+                    {/* Thumbnail Switcher Strip */}
+                    {slides.length > 1 && (
+                      <div className="grid grid-cols-4 gap-2 py-3">
+                        {slides.map((slide, idx) => {
+                          const isSelected = idx === currentIdx;
+                          return (
+                            <button
+                              key={slide.src}
+                              type="button"
+                              onClick={() => setSlideIndex(project.id, idx)}
+                              aria-label={slide.caption[lang]}
+                              className={`relative aspect-[16/10] rounded-md overflow-hidden border transition-all cursor-pointer ${
+                                isSelected
+                                  ? 'border-emerald-400 ring-1 ring-emerald-500/40 opacity-100'
+                                  : 'border-zinc-800 opacity-55 hover:opacity-95 hover:border-zinc-600'
+                              }`}
+                            >
+                              <img
+                                src={slide.src}
+                                alt={slide.caption[lang]}
+                                className="w-full h-full object-cover object-top"
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
-                  {/* Tech Stack Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800/80 text-zinc-300 text-[11px] font-mono"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* Content Body */}
+                  <div className="p-6 sm:p-7">
+                    <p className="text-xs font-mono text-zinc-400 mb-1.5 truncate">
+                      {project.domain}
+                    </p>
+                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug mb-3 group-hover:text-emerald-300 transition-colors">
+                      {project.title[lang]}
+                    </h3>
+
+                    <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[10px] font-mono mb-4">
+                      {project.category[lang]}
+                    </span>
+
+                    <p className="text-sm text-zinc-300 leading-relaxed mb-6">
+                      {project.summary[lang]}
+                    </p>
+
+                    {/* 3-Column Metrics Strip */}
+                    <div className="grid grid-cols-3 gap-2 p-4 rounded-xl bg-zinc-900/80 border border-zinc-800/80 mb-6 text-center">
+                      {project.metrics.map((metric, i) => (
+                        <div key={i}>
+                          <div className="text-xs sm:text-sm font-mono font-bold text-emerald-400 leading-tight whitespace-nowrap">
+                            {metric.value}
+                          </div>
+                          <div className="text-[9px] sm:text-[10px] font-mono uppercase text-zinc-400 mt-1 whitespace-nowrap">
+                            {metric.label[lang]}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Tech Stack Tags */}
+                    <div className="flex flex-wrap gap-2">
+                      {project.tech.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800/80 text-zinc-300 text-[11px] font-mono"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Card Action Footer */}
-              <div className="mt-auto border-t border-zinc-800/60 px-6 pb-6 pt-5 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(project)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  <Code2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>{lang === 'vi' ? 'Xem chi tiết' : 'View Details'}</span>
-                </button>
-
-                {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500 text-zinc-950 hover:bg-emerald-400 text-xs font-bold transition-colors"
-                  >
-                    <span>
-                      {project.liveLabel
-                        ? project.liveLabel[lang]
-                        : lang === 'vi'
-                        ? 'Truy cập'
-                        : 'Visit Live'}
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                ) : (
+                {/* Card Action Footer */}
+                <div className="mt-auto border-t border-zinc-800/60 px-6 pb-6 pt-5 flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => setActiveProject(project)}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500 text-zinc-950 hover:bg-emerald-400 text-xs font-bold transition-colors cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    <span>{lang === 'vi' ? 'Kiến trúc' : 'Architecture'}</span>
-                    <Layers className="w-3.5 h-3.5" />
+                    <Code2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>{lang === 'vi' ? 'Xem chi tiết' : 'View Details'}</span>
                   </button>
-                )}
 
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="GitHub Repository"
-                    className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500 text-zinc-950 hover:bg-emerald-400 text-xs font-bold transition-colors"
+                    >
+                      <span>
+                        {project.liveLabel
+                          ? project.liveLabel[lang]
+                          : lang === 'vi'
+                          ? 'Truy cập'
+                          : 'Visit Live'}
+                      </span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setActiveProject(project)}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500 text-zinc-950 hover:bg-emerald-400 text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      <span>{lang === 'vi' ? 'Kiến trúc' : 'Architecture'}</span>
+                      <Layers className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="GitHub Repository"
+                      className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-emerald-500/40 transition-colors"
+                    >
+                      <Github className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
         )}
       </div>

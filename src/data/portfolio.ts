@@ -351,12 +351,13 @@ export const projectsSectionMeta = {
   headingPrimary: { vi: 'Hệ thống & ', en: 'Featured ' },
   headingOutline: { vi: 'Dự án Tiêu biểu', en: 'Systems & Projects' },
   subtitle: {
-    vi: 'Công trình nghiên cứu ứng dụng và sản phẩm công nghệ thực tế gắn với bài báo khoa học quốc tế IEEE ICIET 2025.',
-    en: 'Applied research and real-world software system behind my peer-reviewed IEEE ICIET 2025 international publication.',
+    vi: 'Các sản phẩm web thực tế đã triển khai và công trình nghiên cứu khoa học ứng dụng (IEEE ICIET 2025), tập trung vào kiến trúc rõ ràng, vận hành ổn định và trải nghiệm người dùng.',
+    en: 'Deployed production web systems and IEEE-published applied research (ICIET 2025), focused on clean architecture, reliability, and real user experience.',
   },
   filters: [
     { key: 'all' as const, label: { vi: 'Tất cả', en: 'All' } },
     { key: 'edtech' as const, label: { vi: 'Nghiên cứu & EdTech', en: 'EdTech & Research' } },
+    { key: 'ecommerce' as const, label: { vi: 'Thương mại Điện tử', en: 'E-Commerce' } },
   ],
 };
 
@@ -463,7 +464,101 @@ export const projectsList: ProjectItem[] = [
     ],
     liveUrl: 'https://doi.org/10.1109/ICIET66371.2025.11046250',
     liveLabel: { vi: 'Xem Bài báo IEEE', en: 'View IEEE Paper' },
-    githubUrl: 'https://github.com/ttl2075-stu/Toan1',
+    // githubUrl: 'https://github.com/ttl2075-stu/Toan1',
+  },
+  {
+    id: 'gio-cha-dung-ly',
+    domain: 'gio-cha-dung-ly.vercel.app',
+    title: {
+      vi: 'Giò Chả Dũng Lý — Website Thương mại Điện tử & Quản trị Bán hàng',
+      en: 'Gio Cha Dung Ly — Fullstack E-Commerce & Admin CMS Platform',
+    },
+    categoryKey: 'ecommerce',
+    category: { vi: 'Thương mại Điện tử', en: 'E-Commerce' },
+    role: {
+      vi: 'FULLSTACK DEVELOPER (NEXT.JS 15 & VERCEL BLOB)',
+      en: 'FULLSTACK DEVELOPER (NEXT.JS 15 & VERCEL BLOB)',
+    },
+    summary: {
+      vi: 'Nền tảng đặt hàng thực phẩm gia truyền bán theo cân (0.5kg – 2kg+) xây dựng bằng Next.js 15 App Router, tích hợp giỏ hàng trượt, tra cứu đơn theo mã, gửi email xác nhận tự động qua Nodemailer và cổng quản trị CMS lưu trữ bảo mật trên Vercel Blob.',
+      en: 'A production weight-based food e-commerce platform built with Next.js 15 App Router, featuring a slide-over cart & checkout drawer, order lookup by code, asynchronous Nodemailer order notifications, and a secure Vercel Blob-backed Admin CMS.',
+    },
+    overview: {
+      vi: 'Website bán hàng thực tế cho cơ sở Giò Chả Dũng Lý, thiết kế tối ưu cho khách đặt mua theo khối lượng (0.5 kg, 1 kg, 1.5 kg, 2 kg) với giao diện tinh gọn, tốc độ tải nhanh và quy trình đặt hàng chỉ vài thao tác. Phía sau là hệ thống Fullstack API routes, xác thực quản trị /admin, tải ảnh sản phẩm trực tiếp lên Vercel Blob và tự động gửi email xác nhận đơn bất đồng bộ bằng Vercel Functions waitUntil.',
+      en: 'A live storefront and operations dashboard built for Gio Cha Dung Ly, tailored for weight-based ordering (0.5 kg – 2 kg+) with frictionless checkout. Powered by Next.js 15 Route Handlers, protected /admin session auth, direct Vercel Blob image & catalog storage, and non-blocking SMTP email confirmations via Vercel Functions waitUntil.',
+    },
+    image: '/images/giocha-hero.png',
+    gallery: [
+      {
+        src: '/images/giocha-hero.png',
+        caption: {
+          vi: 'Trang chủ Giò Chả Dũng Lý — Định vị thương hiệu tươi sạch, đặt hàng nhanh & hotline trực tiếp',
+          en: 'Gio Cha Dung Ly Homepage — Clean editorial branding, quick ordering & hotline access',
+        },
+      },
+      {
+        src: '/images/giocha-catalog.png',
+        caption: {
+          vi: 'Thực đơn bán theo cân — Lọc nhóm món, thông tin thành phần/bảo quản & chọn nhanh 0.5kg – 2kg',
+          en: 'Weight-based Product Catalog — Category filters, storage info & 0.5 kg–2 kg weight selectors',
+        },
+      },
+      {
+        src: '/images/giocha-cart.png',
+        caption: {
+          vi: 'Giỏ hàng & Thanh toán trượt bên — Tăng giảm theo bước 0.5kg, tính tổng khối lượng & tạm tính tức thì',
+          en: 'Slide-over Cart & Checkout Drawer — 0.5 kg steppers, live weight & subtotal calculation',
+        },
+      },
+      {
+        src: '/images/giocha-admin.png',
+        caption: {
+          vi: 'Cổng quản trị /admin — Thống kê đơn hàng, chỉnh giá bán, upload ảnh trực tiếp lên Vercel Blob & cấu hình Email SMTP',
+          en: 'Protected /admin CMS Dashboard — Live order KPIs, inline pricing, Vercel Blob image uploads & SMTP settings',
+        },
+      },
+    ],
+    metrics: [
+      { value: 'Next.js 15', label: { vi: 'App Router', en: 'App Router' } },
+      { value: 'Vercel Blob', label: { vi: 'Lưu trữ Cloud', en: 'Cloud Storage' } },
+      { value: 'Live Prod', label: { vi: 'Đang vận hành', en: 'In Production' } },
+    ],
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Vercel Blob', 'Nodemailer', 'REST API'],
+    features: [
+      {
+        title: {
+          vi: 'Đặt hàng Bán theo Cân & Giỏ hàng Trượt bên Tức thì',
+          en: 'Weight-Based Ordering & Slide-Over Cart Checkout',
+        },
+        description: {
+          vi: 'Hỗ trợ lọc danh mục sản phẩm (Các loại Giò / Chả & Mọc), chọn nhanh khối lượng 0.5kg–2kg, tùy chỉnh bước ±0.5kg trong giỏ hàng trượt và đặt đơn COD hoặc chuyển khoản kèm ghi chú giao tỉnh hút chân không.',
+          en: 'Supports category filtering, 0.5 kg–2 kg weight selectors, ±0.5 kg cart adjustments, and streamlined COD/transfer checkout with local and provincial vacuum-packed delivery options.',
+        },
+      },
+      {
+        title: {
+          vi: 'Cổng Quản trị /admin & Lưu trữ Bảo mật trên Vercel Blob',
+          en: 'Protected /admin Dashboard & Vercel Blob Storage',
+        },
+        description: {
+          vi: 'Xây dựng hệ thống CRUD sản phẩm, cập nhật giá bán/tình trạng còn hàng, upload ảnh sản phẩm trực tiếp lên Vercel Blob và quản lý vòng đời đơn hàng có xác thực phiên quản trị riêng biệt.',
+          en: 'Full product/pricing CRUD, stock toggles, direct image uploads to Vercel Blob, and order workflow management secured behind admin session authentication.',
+        },
+      },
+      {
+        title: {
+          vi: 'Tự động Gửi Email Xác nhận Bất đồng bộ & Tra cứu Đơn hàng',
+          en: 'Async SMTP Email Notifications & Order Tracking',
+        },
+        description: {
+          vi: 'Tích hợp Nodemailer chạy nền qua @vercel/functions (waitUntil) giúp gửi thông báo đơn mới không làm chậm trải nghiệm đặt hàng, kèm endpoint kiểm tra trạng thái email và mục tra cứu đơn theo mã + SĐT.',
+          en: 'Dispatches Nodemailer order confirmations in the background via @vercel/functions waitUntil for instant checkout responsiveness, paired with email status polling and public order lookup.',
+        },
+      },
+    ],
+    liveUrl: 'https://gio-cha-dung-ly.vercel.app',
+    liveLabel: { vi: 'Truy cập Website', en: 'Visit Live Site' },
+    githubUrl: 'https://github.com/chuminh2005/gio-cha-dung-ly',
   },
 ];
 
@@ -644,8 +739,8 @@ export const skillCategories: SkillCategory[] = [
       { name: 'PHP', level: 'proficient' },
       { name: 'SQL', level: 'proficient' },
       { name: 'TypeScript', level: 'familiar' },
-      { name: 'Python', level: 'familiar' },
-      { name: 'C / C++', level: 'familiar' },
+      { name: 'Python', level: 'proficient' },
+      { name: 'C / C++', level: 'proficient' },
 
     ],
   },
@@ -660,8 +755,9 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Angular', level: 'proficient' },
       { name: 'Responsive Web UI', level: 'proficient' },
       { name: 'React', level: 'familiar' },
-      { name: 'Tailwind CSS', level: 'familiar' },
+      // { name: 'Tailwind CSS', level: 'familiar' },
       { name: 'Accessible EdTech UI', level: 'proficient' },
+      { name: 'Javascript', level: 'proficient' },
     ],
   },
   {
@@ -675,7 +771,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Relational Databases & SQL', level: 'proficient' },
       { name: 'PHP Web Backend', level: 'proficient' },
       { name: 'RESTful API Design', level: 'proficient' },
-      { name: 'Node.js / Express', level: 'familiar' },
+      { name: 'Node.js / Express', level: 'proficient' },
       { name: 'System Architecture', level: 'familiar' },
     ],
   },
@@ -689,7 +785,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'AI Product Integration', level: 'proficient' },
       { name: 'Git & GitHub', level: 'proficient' },
-      { name: 'Cloud & Deployment', level: 'familiar' },
+      { name: 'Cloud & Deployment', level: 'proficient' },
       { name: 'Performance Optimization', level: 'familiar' },
       { name: 'TOEIC / Technical English', level: 'proficient' },
     ],
