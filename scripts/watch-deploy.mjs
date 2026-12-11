@@ -77,7 +77,7 @@ async function triggerBuildAndDeploy() {
     const ok = await runGitAutoPush(commitMsg);
     if (ok) {
       console.log(
-        `\n[${timestamp()}] Da push len GitHub thanh cong! Vercel dang tu dong cap nhat: https://chu-minh-portfolio.vercel.app`
+        `\n[${timestamp()}] Da push len GitHub thanh cong! Vercel dang tu dong cap nhat: https://chuminh-dev.vercel.app`
       );
     } else {
       console.error(`\n[${timestamp()}] Push GitHub gap loi. Hay kiem tra ket noi Git.`);
@@ -87,7 +87,7 @@ async function triggerBuildAndDeploy() {
     const deployCode = await runProcess(VERCEL_BIN, ['deploy', '--prod', '--yes']);
     if (deployCode === 0) {
       console.log(
-        `\n[${timestamp()}] Cap nhat thanh cong: https://chu-minh-portfolio.vercel.app`
+        `\n[${timestamp()}] Cap nhat thanh cong: https://chuminh-dev.vercel.app`
       );
       if (!skipGitSync) {
         console.log(`[${timestamp()}] Dang dong bo code len GitHub (chuminh2005/chuminh)...`);
@@ -124,7 +124,7 @@ console.log(
       : 'Build -> Vercel Production + Dong bo GitHub'
   }`
 );
-console.log('  Trang web: https://chu-minh-portfolio.vercel.app');
+console.log('  Trang web: https://chuminh-dev.vercel.app');
 console.log('  Nhan Ctrl+S khi sua file trong src/, public/ hoac index.html');
 console.log('  Nhan Ctrl+C de dung theo doi.');
 console.log('==============================================================\n');
