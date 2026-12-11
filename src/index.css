@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #08090d;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #08090d;
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+
+  /* Custom obsidian scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #08090d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+/* Signature hollow emerald outline heading (crisp with Vietnamese diacritics) */
+.outline-txt {
+  color: #08090d;
+  text-shadow:
+    -1px -1px 0 #10b981,
+     1px -1px 0 #10b981,
+    -1px  1px 0 #10b981,
+     1px  1px 0 #10b981,
+    -1px  0   0 #10b981,
+     1px  0   0 #10b981,
+     0   -1px 0 #10b981,
+     0    1px 0 #10b981;
+  -webkit-text-stroke: 0;
+}
+
+.outline-txt-alt {
+  color: #090b10;
+  text-shadow:
+    -1px -1px 0 #10b981,
+     1px -1px 0 #10b981,
+    -1px  1px 0 #10b981,
+     1px  1px 0 #10b981,
+    -1px  0   0 #10b981,
+     1px  0   0 #10b981,
+     0   -1px 0 #10b981,
+     0    1px 0 #10b981;
+  -webkit-text-stroke: 0;
+}
+
+/* Hero top emerald spotlight */
+.bg-radial-gradient {
+  background: radial-gradient(
+    circle at 50% 0px,
+    rgba(16, 185, 129, 0.08),
+    rgba(8, 9, 13, 0) 70%
+  );
+}
+
+/* Subtle 32px radial dot grid */
+.bg-grid-pattern {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.07) 1px,
+    rgba(0, 0, 0, 0) 0px
+  );
+  background-size: 32px 32px;
+}
+
+.bg-glass {
+  background: rgba(18, 20, 29, 0.65);
+  backdrop-filter: blur(16px);
+}
+
+/* Dual-row infinite marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 48s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 36s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Lanyard strap emerald horizontal stitch */
+.lanyard-strap {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 24px,
+      rgba(16, 185, 129, 0.35) 24px,
+      rgba(16, 185, 129, 0.35) 25px
+    ),
+    linear-gradient(90deg, #0b0e13 0%, #141923 50%, #0b0e13 100%);
+}
+
+/* CSS barcode inside ID badge */
+.id-barcode {
+  background-image: repeating-linear-gradient(
+    to right,
+    #ffffff 0px,
+    #ffffff 2px,
+    transparent 2px,
+    transparent 4px,
+    #ffffff 4px,
+    #ffffff 5px,
+    transparent 5px,
+    transparent 8px,
+    #ffffff 8px,
+    #ffffff 11px,
+    transparent 11px,
+    transparent 13px,
+    #ffffff 13px,
+    #ffffff 14px,
+    transparent 14px,
+    transparent 17px,
+    #ffffff 17px,
+    #ffffff 20px,
+    transparent 20px,
+    transparent 22px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
