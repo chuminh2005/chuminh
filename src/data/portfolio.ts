@@ -644,6 +644,9 @@ export const skillCategories: SkillCategory[] = [
       { name: 'PHP', level: 'proficient' },
       { name: 'SQL', level: 'proficient' },
       { name: 'TypeScript', level: 'familiar' },
+      { name: 'Python', level: 'familiar' },
+      { name: 'C / C++', level: 'familiar' },
+
     ],
   },
   {
