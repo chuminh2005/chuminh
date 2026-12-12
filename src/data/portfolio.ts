@@ -128,10 +128,8 @@ export const profileConfig = {
    * rồi đổi đường dẫn bên dưới thành `'/images/avatar.jpg'`.
    */
   avatarUrl: '/images/avatar-badge.jpg',
-  /**
-   * Đặt file PDF CV thật vào `public/CV-Chu-Minh.pdf` và bật link tải trực tiếp nếu muốn.
-   */
-  cvPdfUrl: '',
+
+  cvPdfUrl: '/CV.pdf',
   socials: {
     github: 'https://github.com/chuminh2005',
     linkedin: 'https://www.linkedin.com/',
@@ -191,8 +189,8 @@ export const heroContent = {
     en: 'Chu Đình Minh CV',
   },
   cvButtonSubtitle: {
-    vi: 'XEM HỒ SƠ',
-    en: 'VIEW RESUME',
+    vi: 'XEM PDF',
+    en: 'VIEW PDF',
   },
   marqueeLabel: {
     vi: 'KIẾN TRÚC & CÔNG NGHỆ LÕI',
@@ -612,7 +610,7 @@ export const experienceList: ExperienceItem[] = [
     },
     companyUrl: 'https://vnptit.vn',
     role: { vi: 'Thực tập sinh', en: 'Software Engineering Intern' },
-    period: { vi: '06/2024 — 09/2024', en: 'Jun 2024 — Sep 2024' },
+    period: { vi: '05/2024 — 09/2024', en: 'Jun 2024 — Sep 2024' },
     location: { vi: 'Hà Nội', en: 'Hanoi, Vietnam' },
     summary: {
       vi: 'Tham gia chương trình thực tập tại doanh nghiệp công nghệ hàng đầu Việt Nam, tập trung nghiên cứu và thực hành phát triển ứng dụng web với Angular.',
@@ -921,7 +919,7 @@ export const leadershipList: LeadershipItem[] = [
       en: 'FACULTY OF IT — HNUE',
     },
     description: {
-      vi: 'Hỗ trợ sinh viên khóa dưới nắm vững nền tảng lập trình Web và tư duy giải quyết vấn đề trong các học phần thực hành tại phòng máy.',
+      vi: 'Hỗ trợ sinh viên nắm vững nền tảng lập trình Web và tư duy giải quyết vấn đề trong các học phần thực hành tại phòng máy.',
       en: 'Mentored junior undergraduates in mastering core web development concepts and debugging strategies during lab sessions.',
     },
     highlights: [

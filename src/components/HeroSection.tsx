@@ -134,25 +134,47 @@ export function HeroSection({ lang, onOpenResume }: HeroSectionProps) {
                 <Github className="w-5 h-5" />
               </a>
 
-              {/* Custom CV Preview Card Button */}
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="group inline-flex items-center gap-3 p-2 pr-4 rounded-xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/50 hover:bg-zinc-900 transition-all cursor-pointer text-left"
-              >
-                <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-emerald-400 group-hover:border-emerald-500/40 transition-colors">
-                  <FileText className="w-4 h-4" />
-                </span>
-                <span className="flex flex-col leading-tight">
-                  <span className="text-xs font-semibold text-zinc-100">
-                    {heroContent.cvButtonTitle[lang]}
+              {/* Custom CV PDF Card Button */}
+              {profileConfig.cvPdfUrl ? (
+                <a
+                  href={profileConfig.cvPdfUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-3 p-2 pr-4 rounded-xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/50 hover:bg-zinc-900 transition-all cursor-pointer text-left"
+                >
+                  <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-emerald-400 group-hover:border-emerald-500/40 transition-colors">
+                    <FileText className="w-4 h-4" />
                   </span>
-                  <span className="text-[9px] font-mono text-emerald-400 tracking-wider mt-0.5 inline-flex items-center gap-1">
-                    {heroContent.cvButtonSubtitle[lang]}
-                    <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-xs font-semibold text-zinc-100">
+                      {heroContent.cvButtonTitle[lang]}
+                    </span>
+                    <span className="text-[9px] font-mono text-emerald-400 tracking-wider mt-0.5 inline-flex items-center gap-1">
+                      {heroContent.cvButtonSubtitle[lang]}
+                      <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
                   </span>
-                </span>
-              </button>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="group inline-flex items-center gap-3 p-2 pr-4 rounded-xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/50 hover:bg-zinc-900 transition-all cursor-pointer text-left"
+                >
+                  <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-emerald-400 group-hover:border-emerald-500/40 transition-colors">
+                    <FileText className="w-4 h-4" />
+                  </span>
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-xs font-semibold text-zinc-100">
+                      {heroContent.cvButtonTitle[lang]}
+                    </span>
+                    <span className="text-[9px] font-mono text-emerald-400 tracking-wider mt-0.5 inline-flex items-center gap-1">
+                      {heroContent.cvButtonSubtitle[lang]}
+                      <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                  </span>
+                </button>
+              )}
             </motion.div>
 
             {/* Dual-Row Infinite Tech Marquee */}
