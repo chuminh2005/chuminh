@@ -98,12 +98,7 @@ export interface LeadershipItem {
   highlights: LocalizedText[];
 }
 
-/**
- * ============================================================================
- * CHU ĐÌNH MINH — CENTRALIZED PORTFOLIO CONFIGURATION
- * Chỉnh sửa thông tin cá nhân, link GitHub/LinkedIn, ảnh đại diện hoặc CV tại đây.
- * ============================================================================
- */
+
 export const profileConfig = {
   fullName: 'Chu Đình Minh',
   shortRole: {
@@ -123,10 +118,7 @@ export const profileConfig = {
     vi: 'Hà Nội, Việt Nam',
     en: 'Hanoi, Vietnam',
   },
-  /**
-   * Để thay ảnh đại diện thật: chép ảnh vào thư mục `public/images/avatar.jpg`
-   * rồi đổi đường dẫn bên dưới thành `'/images/avatar.jpg'`.
-   */
+
   avatarUrl: '/images/avatar-badge.jpg',
 
   cvPdfUrl: '/CV.pdf',
