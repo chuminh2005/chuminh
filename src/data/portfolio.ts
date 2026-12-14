@@ -728,9 +728,10 @@ export const skillCategories: SkillCategory[] = [
       { name: 'JavaScript', level: 'proficient' },
       { name: 'PHP', level: 'proficient' },
       { name: 'SQL', level: 'proficient' },
-      { name: 'TypeScript', level: 'familiar' },
       { name: 'Python', level: 'proficient' },
       { name: 'C / C++', level: 'proficient' },
+      { name: 'C#', level: 'familiar' },
+      { name: 'TypeScript', level: 'familiar' },
 
     ],
   },
@@ -744,10 +745,10 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Angular', level: 'proficient' },
       { name: 'Responsive Web UI', level: 'proficient' },
-      { name: 'React', level: 'familiar' },
       // { name: 'Tailwind CSS', level: 'familiar' },
       { name: 'Accessible EdTech UI', level: 'proficient' },
       { name: 'Javascript', level: 'proficient' },
+      { name: 'React', level: 'familiar' },
     ],
   },
   {
@@ -776,8 +777,8 @@ export const skillCategories: SkillCategory[] = [
       { name: 'AI Product Integration', level: 'proficient' },
       { name: 'Git & GitHub', level: 'proficient' },
       { name: 'Cloud & Deployment', level: 'proficient' },
-      { name: 'Performance Optimization', level: 'familiar' },
       { name: 'TOEIC / Technical English', level: 'proficient' },
+      { name: 'Performance Optimization', level: 'familiar' },
     ],
   },
 ];
