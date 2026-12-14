@@ -764,6 +764,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'RESTful API Design', level: 'proficient' },
       { name: 'Node.js / Express', level: 'proficient' },
       { name: 'System Architecture', level: 'familiar' },
+      { name: 'PostgreSQL', level: 'familiar' },
     ],
   },
   {
