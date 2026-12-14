@@ -121,7 +121,7 @@ export const profileConfig = {
 
   avatarUrl: '/images/avatar-badge.jpg',
 
-  cvPdfUrl: '/CV.pdf',
+  cvPdfUrl: '/CV-Chu Đình Minh.pdf',
   socials: {
     github: 'https://github.com/chuminh2005',
     linkedin: 'https://www.linkedin.com/',
